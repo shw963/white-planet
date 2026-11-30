@@ -119,6 +119,9 @@ h1 { white-space: nowrap; margin: 0 0 12px; font: 500 17px/1.25 var(--font-mono)
 .map-tip { width: 0; min-width: 100%; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.4; color: var(--hud); font-variant-numeric: tabular-nums; }
 .map-tip:empty { display: none; }
 .map-veil { display: none; }
+/* the builder's words about the chosen step, under the scene, the way a line is set under a picture */
+.caption { position: absolute; z-index: 3; left: 50%; bottom: 62px; transform: translateX(-50%); width: max-content; max-width: min(52ch, calc(100% - 520px)); margin: 0; padding: 7px 14px; background: rgba(20, 22, 28, 0.62); color: #f4f6fa; font: 400 15px/1.55 var(--font-body); text-align: center; word-break: keep-all; pointer-events: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.caption[hidden] { display: none; }
 .map .node { cursor: pointer; }
 .map text { font-family: var(--font-mono); font-size: 7px; fill: rgba(244, 246, 250, 0.8); display: none; pointer-events: none; font-variant-numeric: tabular-nums; }
 .map.big text { display: inline; }
@@ -188,6 +191,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
   h1 { white-space: normal; font-size: 15px; }
   .hud.tr { right: 16px; top: 16px; }
   .sel, .hint-short, .hfacts { display: none; }
+  .caption { max-width: calc(100% - 32px); font-size: 14px; padding: 6px 12px; }
   .hlike { margin-top: 0; }
   .hnote { max-width: 17ch; }
   .hud.bottom { left: 16px; right: 16px; bottom: 14px; flex-wrap: wrap; gap: 10px 16px; }
@@ -212,6 +216,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
       <div class="grain" id="grain" aria-hidden="true"></div>
       <div class="tags" id="tags" aria-hidden="true"></div>
       <div class="map-veil" id="map-veil"></div>
+      <p class="caption" id="caption" aria-live="polite" hidden></p>
       <header class="hud tl">
         <h1 id="title">Inverted Truman Show</h1>
         <p class="sub mark" id="sub">Starting from a white planet, one thing per step</p>
@@ -778,7 +783,6 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     el('sel-k').textContent = cur ? T.step + ' ' + pad(cur.n) : '';
     el('sel-t').textContent = cur ? pick(cur.title) : '';
     var hf = el('h-facts'), rows = cur && !replay ? notable(cur) : [];
-    if (cur && !replay && cur.kind !== 'founding' && wordsOf(cur) && !longWords(cur)) { rows.unshift([T.words, wordsOf(cur)]); }
     hf.textContent = '';
     hf.hidden = sel.hidden || !rows.length;
     rows.forEach(function (row) {
@@ -787,6 +791,11 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
       if (row[0]) { pp.appendChild(kk); }
       pp.appendChild(vv); hf.appendChild(pp);
     });
+    /* the builder's words about this step, set under the scene; in the replay they pass one step at a time */
+    var cap = el('caption'), cw = cur && cur.kind !== 'founding' ? wordsOf(cur) : '';
+    cap.hidden = !cw || (workOpen >= 0 && workOpen === cur.n);
+    cap.textContent = cw;
+    placeCaption();
     hudBoxes = null;
     var hint = el('hint');
     hint.textContent = T.hint + ' ' + (data.steps.length > 1 ? T.hintMap + ' ' : '');
@@ -850,6 +859,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     el('knock').textContent = T.knock;
     el('knock-note').hidden = !(show && msg);
     el('knock-note').textContent = msg;
+    placeCaption();
     /* how many knocks it takes, and how many are waiting: always in the same place */
     var counted = show && (st === 'open' || st === 'missed' || later);
     var kc = el('knock-count');
@@ -1113,9 +1123,18 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
   /* The side view opens only when it holds something the planet does not already show: a piece made with code,
      words of the builder's too long for the corner of the stage, or writing that did not fit on its plate. A short piece of writing that
      can be read whole on the planet is not said a second time beside it. */
+  /* On a phone the bottom of the stage is full, and a caption there would lie across the things themselves.
+     There it sits in the sky instead, just under the lines at the top. */
+  function placeCaption() {
+    var cap = el('caption');
+    if (cap.hidden) { return; }
+    var phone = window.matchMedia('(max-width: 700px)').matches, top = document.querySelector('.hud.tl'), st = document.querySelector('.stage');
+    if (phone && top && st) { cap.style.top = Math.round(top.getBoundingClientRect().bottom - st.getBoundingClientRect().top + 14) + 'px'; cap.style.bottom = 'auto'; }
+    else { cap.style.top = ''; cap.style.bottom = ''; }
+  }
   function wordsOf(s) { var w = s && s.words; return w && typeof w === 'object' ? String(w[lang] || w.original || '') : ''; }
-  /* The builder's words about a step are shown at the top right of the stage, under the step's title.
-     Only when they are too long for that corner do they need the side view. */
+  /* The builder's words about a step are shown as a caption under the scene.
+     Only when they are too long for a caption do they need the side view. */
   function longWords(s) { return wordsOf(s).length > 160; }
   function needsView(s) { return !!(s && (s.piece || longWords(s) || (s.text && (s.textCut || !s.sprite)))); }
   function mountPiece(s) {
@@ -1245,6 +1264,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
       camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resize);
+    window.addEventListener('resize', function () { placeCaption(); hudBoxes = null; });
     resize();
     UP = new V(0, 1, 0); FWD = new V(0, 0, 1);
     tmpM = new THREE.Matrix4(); tmpQ = new THREE.Quaternion(); tmpQ2 = new THREE.Quaternion();
@@ -1402,7 +1422,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     var W = canvas.clientWidth, H = canvas.clientHeight, shown = [], live = {}, i, s, k;
     if (!hudBoxes || ++hudAge > 40) {
       hudAge = 0; hudBoxes = [];
-      var cr = canvas.getBoundingClientRect(), hs = document.querySelectorAll('.hud.tl, .hud.tr, .hud.bottom .left, #steps, #map');
+      var cr = canvas.getBoundingClientRect(), hs = document.querySelectorAll('.hud.tl, .hud.tr, .hud.bottom .left, #steps, #map, #caption');
       for (i = 0; i < hs.length; i++) { var hr = hs[i].getBoundingClientRect(); if (hr.width > 0) { hudBoxes.push([hr.left - cr.left - 16, hr.top - cr.top - 4, hr.right - cr.left + 16, hr.bottom - cr.top + 22]); } }
     }
     var chosen = focus >= 0 ? focus : selected;
@@ -1898,7 +1918,12 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     if (!has3d || data.steps.length < 2) { return; }
     closeWork();
     var order = data.steps.map(function (s) { return s.n; });
-    replay = { order: order, i: 0, wait: 1.2, gap: Math.min(2.6, Math.max(0.22, 30 / order.length)) };
+    replay = { order: order, i: 0, wait: 1.2, gap: Math.min(2.6, Math.max(0.22, 30 / order.length)), stay: {} };
+    /* a step with words stays long enough for them to be read; if that would make the whole thing longer
+       than three minutes, every stay is shortened alike */
+    var sum = 0;
+    data.steps.forEach(function (q) { var c = wordsOf(q).length; replay.stay[q.n] = c ? Math.max(replay.gap, Math.min(6.5, 1.5 + c * 0.075)) : replay.gap; sum += replay.stay[q.n]; });
+    if (sum > 180) { data.steps.forEach(function (q) { replay.stay[q.n] = Math.max(0.22, replay.stay[q.n] * 180 / sum); }); }
     showUpTo(order[0], false);
     select(order[0], false);
   }
@@ -1918,7 +1943,7 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     selected = n;
     if (st && st.dir) { target = st.group ? standBeside(st.dir, new V()) : st.dir.clone(); }
     renderFrame();
-    replay.wait = replay.gap;
+    replay.wait = replay.stay[n] || replay.gap;
   }
   el('replay').addEventListener('click', function () { if (replay) { stopReplay(); } else { startReplay(); } });
   el('whole').addEventListener('click', function () {
