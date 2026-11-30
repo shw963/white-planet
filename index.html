@@ -1594,7 +1594,9 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     if (s.kind === 'door') { return [{ shape: 'torus', size: [0.42, 0.05, 180], pos: [0, 0, 0], color: '#aab0bc' }]; }
     if (s.piece) { return [{ shape: 'box', size: [0.62, 0.46, 0.05], pos: [0, 0.53, 0], color: '#f2f4f8' }, { shape: 'box', size: [0.05, 0.3, 0.05], pos: [0, 0.15, 0], color: '#aab0bc' }]; }
     if (s.text) { var th = s.lampH || 0.62; return [{ shape: 'cylinder', size: [0.06, 0.09, 0.03], pos: [0, 0.015, 0], color: '#cfd4dc', sides: 18 }, { shape: 'cylinder', size: [0.006, 0.006, th], pos: [0, 0.03 + th / 2, 0], color: '#b4bac6', sides: 6 }]; }
-    return [{ shape: 'box', size: [0.4, 0.56, 0.06], pos: [0, 0.3, 0], rot: [-10, 0, 0], color: '#eceff4' }];
+    /* A step that only changed the world put nothing on the ground. The page marks where its flag hangs with a
+       thin ring lying flat, and not with anything that could be taken for a thing the builder made. */
+    return [{ shape: 'torus', size: [0.2, 0.012, 360], pos: [0, 0.014, 0], rot: [90, 0, 0], color: '#b9bfca' }];
   }
   function okAt(a) { return !!a && typeof a.lat === 'number' && typeof a.lon === 'number' && isFinite(a.lat) && isFinite(a.lon); }
   function autoPlace() {
@@ -2217,6 +2219,9 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
       showUpTo(n, false);
       select(n, false);
       select(n, true);
+      /* a step that only changed the world has no thing to look at: its picture is the whole planet */
+      var sn = stepByN(n);
+      if (sn && sn.world && !sn.thing && !sn.text && !sn.piece) { whole = true; wholeMix = 1; closeUp = false; }
       var t = performance.now();
       for (var i = 0; i < 260; i++) { t += 33; frame(t); }
       canvas.toBlob(function (blob) {
