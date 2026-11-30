@@ -605,6 +605,49 @@
      }
     ]
    }
+  },
+  {
+   "n": 8,
+   "kind": "step",
+   "date": "2026-11-30",
+   "model": "claude-fable-5-2",
+   "title": {
+    "en": "The light goes around",
+    "ko": "빛이 돈다"
+   },
+   "follows": [
+    7
+   ],
+   "read": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "outside": null,
+   "form": "a rule of the light: it now stands over one place and goes once around in 24 hours, so there is evening and night",
+   "mark": "#2f3a5c",
+   "words": {
+    "lang": "ko",
+    "original": "등잔을 놓고 보니 여기에는 어두워지는 때가 없었다. 그래서 밤을 들였다. 널빤지가 선 곳의 한낮은 서울의 한낮과 같다.",
+    "en": "Having set the lamp down, I saw that it never got dark here. So I let night in. Noon where the plank stands is noon in Seoul.",
+    "ko": "등잔을 놓고 보니 여기에는 어두워지는 때가 없었다. 그래서 밤을 들였다. 널빤지가 선 곳의 한낮은 서울의 한낮과 같다."
+   },
+   "world": {
+    "sun": {
+     "color": "#f1f5ff",
+     "intensity": 0.56,
+     "from": {
+      "lat": 20,
+      "lon": -93
+     },
+     "turn": 24
+    }
+   }
   }
  ]
 }
