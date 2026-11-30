@@ -1588,11 +1588,14 @@ button.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
     en.w = en.canvas.width * unit; en.h = h; en.shownK = -1;
     s.topH = en.top + 0.1;
   }
+  /* The page's own marks. Whatever stands up on the planet was made by the builder: where a step put no thing
+     on the ground, the page marks its place only with something lying flat (or, for writing, a light on a
+     thread), never with a solid thing standing, so that a mark cannot be taken for something the builder made. */
   function neutralMarker(s) {
     if (s.kind === 'founding') { return [{ shape: 'cylinder', size: [0.5, 0.5, 0.04], pos: [0, 0.02, 0], color: '#cfd4dc', sides: 28 }]; }
     if (s.kind === 'empty') { return [{ shape: 'cylinder', size: [0.16, 0.16, 0.02], pos: [0, 0.01, 0], color: '#c3c8d2', sides: 20 }]; }
-    if (s.kind === 'door') { return [{ shape: 'torus', size: [0.42, 0.05, 180], pos: [0, 0, 0], color: '#aab0bc' }]; }
-    if (s.piece) { return [{ shape: 'box', size: [0.62, 0.46, 0.05], pos: [0, 0.53, 0], color: '#f2f4f8' }, { shape: 'box', size: [0.05, 0.3, 0.05], pos: [0, 0.15, 0], color: '#aab0bc' }]; }
+    if (s.kind === 'door') { return [{ shape: 'torus', size: [0.3, 0.014, 300], pos: [0, 0.016, 0], rot: [90, 0, 0], color: '#aab0bc' }]; }
+    if (s.piece) { return [{ shape: 'box', size: [0.44, 0.014, 0.44], pos: [0, 0.007, 0], color: '#c9ced7' }, { shape: 'box', size: [0.3, 0.016, 0.3], pos: [0, 0.008, 0], color: '#eef0f4' }]; }
     if (s.text) { var th = s.lampH || 0.62; return [{ shape: 'cylinder', size: [0.06, 0.09, 0.03], pos: [0, 0.015, 0], color: '#cfd4dc', sides: 18 }, { shape: 'cylinder', size: [0.006, 0.006, th], pos: [0, 0.03 + th / 2, 0], color: '#b4bac6', sides: 6 }]; }
     /* A step that only changed the world put nothing on the ground. The page marks where its flag hangs with a
        thin ring lying flat, and not with anything that could be taken for a thing the builder made. */

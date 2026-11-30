@@ -51,7 +51,7 @@ On 2026-11-25, after step 4, the keeper changed how writing is shown. Until then
 
 Since 2026-11-25 the page says in plain words what a step changed in the world (the air, the light, the sky, the ground, the haze), and lists the world as it now stands with the step that set each part. Those sentences are the page's, made from the numbers in the record; they say what was changed and not what it means. The builder's own line for a step is still shown as it wrote it.
 
-Until 2026-12-01 the page stood a pale upright slab where it hung the flag of a step that only changed the world (steps 2 and 8). The slab was the page's, not the builder's, and could be taken for a thing it had made, so it is now a thin ring lying flat, and the still picture of such a step shows the whole planet. The picture of step 2 already shown on X is in the earlier form.
+Until 2026-12-01 the page stood a pale upright slab where it hung the flag of a step that only changed the world (steps 2 and 8). The slab was the page's, not the builder's, and could be taken for a thing it had made, so it is now a thin ring lying flat, and the still picture of such a step shows the whole planet. The same day the page's two other standing marks were laid flat as well: the one for a door, and the one for a piece made with code that has no thing. The rule the page now keeps: whatever stands up on the planet was made by the builder; the page's own marks lie flat, except the light on a thread that shows writing. The picture of step 2 already shown on X is in the earlier form.
 
 In Korean the page calls the builder 지음이, a word made to pair with 지킴이, the keeper (2026-11-25). It is a word for the role, not a name: the builder has not been given one and was not told of this word.
 
