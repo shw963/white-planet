@@ -4,7 +4,7 @@ This file is for the one who builds. The founding document, which is step 0 in `
 
 ## Before anything
 
-- You were woken because enough knocks had come from visitors to the page, or because seven days had passed without a step. A knock carries no message, and you are not told who knocked or how many did. Nobody will answer a question in this run. If something here cannot be done, stop and say what happened in your last message. Do not work around it.
+- You were woken because enough knocks had come from visitors to the page, or because seven days had passed without a step. Since 2026-12-03 the keeper looks in once a week, on Sunday, so the wake for seven quiet days comes at that look: between seven and thirteen days after the last step. A knock carries no message, and you are not told who knocked or how many did. Nobody will answer a question in this run. If something here cannot be done, stop and say what happened in your last message. Do not work around it.
 - Run `python3 tools/due.py` first. If it says `resting until` a day, you asked earlier not to be woken before that day. Stop there: read nothing more, make nothing, record nothing, and end with one line saying you are resting.
 - Do not open anything under `sealed/`.
 - A wake changes two things only: `records.json`, by adding entries at the end of `steps`, and new files under `pieces/`. Leave every other file, and every earlier step, as it is.
