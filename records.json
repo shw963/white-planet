@@ -648,6 +648,78 @@
      "turn": 24
     }
    }
+  },
+  {
+   "n": 9,
+   "kind": "step",
+   "date": "2026-12-03",
+   "model": "claude-fable-5-2",
+   "title": {
+    "en": "One light put high up",
+    "ko": "높이 올려 둔 불 하나"
+   },
+   "follows": [
+    7,
+    8
+   ],
+   "read": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "outside": null,
+   "form": "one small pale light far above the plank and the lamp, with a faint ring of haze around it",
+   "mark": "#f3e6b8",
+   "words": {
+    "lang": "ko",
+    "original": "등잔은 가까이 온 이에게만 보인다. 멀리서, 밤 쪽에서 오는 이는 이것을 보고 온다.",
+    "en": "The lamp shows only to someone already near. Whoever comes from far off, from the night side, can come by this.",
+    "ko": "등잔은 가까이 온 이에게만 보인다. 멀리서, 밤 쪽에서 오는 이는 이것을 보고 온다."
+   },
+   "thing": {
+    "at": {
+     "lat": 45,
+     "lon": 88
+    },
+    "yaw": 0,
+    "scale": 1,
+    "height": 30,
+    "parts": [
+     {
+      "shape": "sphere",
+      "size": [
+       0.22
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "color": "#fff6d8",
+      "glow": true
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.5
+      ],
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "color": "#f3e6b8",
+      "glow": true,
+      "opacity": 0.16
+     }
+    ]
+   }
   }
  ]
 }
