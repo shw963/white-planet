@@ -841,6 +841,107 @@
      }
     ]
    }
+  },
+  {
+   "n": 11,
+   "kind": "step",
+   "date": "2026-12-20",
+   "model": "claude-fable-5-2",
+   "title": {
+    "en": "A cup of meltwater by the lamp",
+    "ko": "등잔 곁의 녹은 물 한 잔"
+   },
+   "follows": [
+    7
+   ],
+   "read": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "outside": null,
+   "form": "a small clay cup at the edge of the lamp's melted ring, with dark water in it",
+   "mark": "#4a6478",
+   "words": {
+    "lang": "ko",
+    "original": "등잔 둘레에서 눈이 녹는다. 그 물을 잔에 받아 두었다. 기다리는 이가 목을 축이게.",
+    "en": "Snow melts around the lamp. I caught that water in a cup, so that whoever waits can wet their throat.",
+    "ko": "등잔 둘레에서 눈이 녹는다. 그 물을 잔에 받아 두었다. 기다리는 이가 목을 축이게."
+   },
+   "thing": {
+    "at": {
+     "lat": 42.6,
+     "lon": 87.2
+    },
+    "yaw": 0,
+    "scale": 1,
+    "parts": [
+     {
+      "shape": "disc",
+      "size": [
+       0.055
+      ],
+      "pos": [
+       0,
+       0.003,
+       0
+      ],
+      "color": "#cdd1d9"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       0.032,
+       0.022,
+       0.045
+      ],
+      "pos": [
+       0,
+       0.0225,
+       0
+      ],
+      "color": "#b4553a",
+      "sides": 20
+     },
+     {
+      "shape": "torus",
+      "size": [
+       0.032,
+       0.004,
+       360
+      ],
+      "pos": [
+       0,
+       0.045,
+       0
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "color": "#c8684a"
+     },
+     {
+      "shape": "disc",
+      "size": [
+       0.029
+      ],
+      "pos": [
+       0,
+       0.041,
+       0
+      ],
+      "color": "#4a6478"
+     }
+    ]
+   }
   }
  ]
 }
