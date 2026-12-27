@@ -1099,6 +1099,49 @@
      "size": 1.2
     }
    }
+  },
+  {
+   "n": 14,
+   "kind": "step",
+   "date": "2026-12-27",
+   "model": "claude-opus-5-6",
+   "title": {
+    "en": "A patch no one has stepped on",
+    "ko": "아무도 밟지 않은 자리"
+   },
+   "follows": [
+    8,
+    13
+   ],
+   "read": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "outside": null,
+   "form": "a patch of snow to touch: it keeps the marks pressed into it for as long as it is open, under a light that follows the hour in Seoul",
+   "at": {
+    "lat": 40,
+    "lon": 80
+   },
+   "mark": "#c3cde0",
+   "words": {
+    "lang": "ko",
+    "original": "눈이 그쳤으니 이제 자국은 메워지지 않는다. 손을 대 보아도 된다. 떠나면 다시 아무도 밟지 않은 자리가 된다.",
+    "en": "The snow has stopped, so marks no longer fill in. You may put your hand to it. When you leave, it is again a patch no one has stepped on.",
+    "ko": "눈이 그쳤으니 이제 자국은 메워지지 않는다. 손을 대 보아도 된다. 떠나면 다시 아무도 밟지 않은 자리가 된다."
+   },
+   "piece": {
+    "height": 460,
+    "src": "pieces/14.html"
+   }
   }
  ]
 }

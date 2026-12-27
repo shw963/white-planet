@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>눈밭 / A patch of snow</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#20242e}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="손이 닿으면 자국이 남는 눈밭. A patch of snow that keeps the marks of touch."></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('c'), g = cv.getContext('2d');
+  var W = 0, H = 0, h, base, img, sun, k = 1;
+
+  /* the height of untouched snow: a few layers of smooth noise, the same every time */
+  function hash(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  function noise(x, y) {
+    var i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+    a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
+    return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b;
+  }
+
+  /* the light goes around as it does outside: noon here is noon in Seoul */
+  function light() {
+    var t = (Date.now() / 3600000 + 9) % 24, a = (t - 6) / 12 * Math.PI, up = Math.sin(a);
+    var day = Math.max(0, Math.min(1, (up + 0.12) / 0.4));
+    return { x: Math.cos(a), y: -0.55, z: Math.max(0.28, up * 0.8), day: day };
+  }
+
+  function paint(x0, y0, x1, y1) {
+    x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1));
+    if (x1 <= x0 || y1 <= y0) { return; }
+    var d = img.data, L = Math.hypot(sun.x, sun.y, sun.z), lx = sun.x / L, ly = sun.y / L, lz = sun.z / L, day = sun.day;
+    var px = W * 0.86, py = H * 0.12, reach = Math.max(W, H) * 0.62;
+    for (var y = y0; y < y1; y++) {
+      for (var x = x0; x < x1; x++) {
+        var i = y * W + x, l = x ? i - 1 : i, r = x < W - 1 ? i + 1 : i, u = y ? i - W : i, w = y < H - 1 ? i + W : i;
+        var nx = (h[l] - h[r]) * 0.5, ny = (h[u] - h[w]) * 0.5, q = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+        var s = Math.max(0, (nx * lx + ny * ly + lz) * q);
+        /* deeper snow holds less of the sky */
+        var deep = Math.max(0, Math.min(1, (base[i] - h[i]) / (9 * k))), amb = 1 - 0.34 * deep;
+        var R = 60 * amb + day * (52 * amb + 128 * s), G = 67 * amb + day * (56 * amb + 126 * s), B = 88 * amb + day * (58 * amb + 112 * s);
+        var night = 1 - day;
+        if (night > 0) {
+          /* after dark: a pale light from high up, and a small lamp just past the corner */
+          var m = Math.max(0, (nx * -0.42 + ny * -0.3 + 0.86) * q) * night;
+          R += 34 * m; G += 37 * m; B += 44 * m;
+          var dx = px - x, dy = py - y, dz = 34 * k, e = Math.sqrt(dx * dx + dy * dy + dz * dz), f = Math.max(0, 1 - e / reach);
+          var p = Math.max(0, (nx * dx + ny * dy + dz) / e * q) * f * f * 1.5 * night;
+          R += 178 * p; G += 112 * p; B += 46 * p;
+        }
+        var c = (hash(x, y) - 0.5) * 5, o = i * 4;
+        d[o] = R + c; d[o + 1] = G + c; d[o + 2] = B + c; d[o + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0, x0, y0, x1 - x0, y1 - y0);
+  }
+
+  /* pressing goes down only as far as the ground, and what is pushed aside stands up around the mark */
+  function press(x, y, r, depth) {
+    var R = r * 1.7, x0 = Math.max(0, Math.floor(x - R)), x1 = Math.min(W - 1, Math.ceil(x + R)), y0 = Math.max(0, Math.floor(y - R)), y1 = Math.min(H - 1, Math.ceil(y + R));
+    for (var j = y0; j <= y1; j++) {
+      for (var i = x0; i <= x1; i++) {
+        var a = Math.hypot(i - x, j - y) / r * (0.94 + 0.12 * noise(i * 0.35 / k, j * 0.35 / k)), n = j * W + i;
+        if (a < 1) {
+          var to = base[n] - depth * (1 - Math.pow(a, 5));
+          if (to < h[n]) { h[n] = to; }
+        } else if (a < 1.65 && h[n] > base[n] - depth * 0.3) {
+          var v = (a - 1) / 0.65, rim = base[n] + depth * 0.2 * Math.sin(Math.PI * Math.pow(v, 0.6)) * (0.6 + 0.8 * noise(i * 0.5 / k, j * 0.5 / k));
+          if (rim > h[n]) { h[n] = rim; }
+        }
+      }
+    }
+    paint(x0 - 2, y0 - 2, x1 + 3, y1 + 3);
+  }
+
+  function size() {
+    var bw = cv.clientWidth, bh = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var nw = Math.round(bw * dpr), nh = Math.round(bh * dpr);
+    if (!nw || !nh || (nw === W && nh === H)) { return; }
+    var ow = W, oh = H, od = h, ob = base, ok = k;
+    W = cv.width = nw; H = cv.height = nh; k = dpr;
+    h = new Float32Array(W * H); base = new Float32Array(W * H); img = g.createImageData(W, H);
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var a = x / k, b = y / k, n = y * W + x;
+        base[n] = k * (26 * noise(a / 130, b / 105) + 6 * noise((a * 0.8 + b * 0.6) / 37 + 9, (b * 0.8 - a * 0.6) / 31 + 40) + 0.45 * noise((a * 0.5 + b * 0.87) / 8 + 3, (b * 0.5 - a * 0.87) / 8 + 90));
+        h[n] = base[n];
+        /* a change of size does not clear the marks */
+        if (od) {
+          var sx = Math.round(a * ok), sy = Math.round(b * ok);
+          if (sx < ow && sy < oh) { h[n] += (od[sy * ow + sx] - ob[sy * ow + sx]) * k / ok; }
+        }
+      }
+    }
+    sun = light(); paint(0, 0, W, H);
+  }
+
+  var down = {};
+  function at(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; }
+  cv.addEventListener('pointerdown', function (e) {
+    var p = at(e); down[e.pointerId] = p;
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    press(p[0], p[1], 13 * k, 8 * k);
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    var a = down[e.pointerId];
+    if (!a) { return; }
+    var p = at(e), d = Math.hypot(p[0] - a[0], p[1] - a[1]), n = Math.floor(d / (3 * k));
+    if (!n) { return; }
+    for (var i = 1; i <= n; i++) { press(a[0] + (p[0] - a[0]) * i / n, a[1] + (p[1] - a[1]) * i / n, 10 * k, 6.5 * k); }
+    down[e.pointerId] = p;
+  });
+  function up(e) { delete down[e.pointerId]; }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+  window.addEventListener('resize', size);
+  size();
+  setInterval(function () { if (W) { sun = light(); paint(0, 0, W, H); } }, 60000);
+})();
+</script>
+</body>
+</html>
